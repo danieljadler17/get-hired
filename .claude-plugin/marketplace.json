@@ -1,0 +1,15 @@
+{
+  "name": "get-hired",
+  "owner": {
+    "name": "danieljadler17",
+    "url": "https://github.com/danieljadler17"
+  },
+  "description": "get-hired: an honest, repeatable job application process for Claude Code.",
+  "plugins": [
+    {
+      "name": "get-hired",
+      "source": "./",
+      "description": "Build your profile, score postings, tailor a one-page resume and cover letter, and track follow-ups."
+    }
+  ]
+}

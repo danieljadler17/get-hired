@@ -1,0 +1,9 @@
+# Personal data never goes in this repo
+profile.yaml
+preferences.yaml
+tracker.csv
+jobs/
+applications/
+uploads/
+*.docx
+*.pdf

@@ -1,0 +1,23 @@
+# jobs/<job_id>.cover.yaml — cover letter content.
+# Render: python3 <plugin>/scripts/build_cover.py jobs/<job_id>.cover.yaml
+job: jobs/<job_id>.yaml
+output_name: Last_First_CoverLetter_Company_Role
+status: draft
+
+header:
+  name: First Last
+  contact: "City, Region | phone | email | linkedin"
+date: Month D, YYYY
+recipient: ["Company", "Street", "City, Region Postal", "Country"]
+subject: "Re: Role Title"
+salutation: "Dear Hiring Team,"
+
+paragraphs:                # formula: intro -> summary -> First -> Second -> Finally (why company) -> close
+  - {id: intro, src: [], text: ""}
+  - {id: summary, src: [], text: ""}
+  - {id: first, src: [], text: ""}
+  - {id: second, src: [], text: ""}
+  - {id: finally_why_company, src: [], text: ""}
+  - {id: close, src: [], text: ""}
+signoff: "Sincerely,"
+signature: First Last

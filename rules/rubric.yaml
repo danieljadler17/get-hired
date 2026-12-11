@@ -1,0 +1,100 @@
+# =====================================================================
+# rubric.yaml — job fit rubric (generic method)
+# Scores any posting against the user's profile.yaml + preferences.yaml on two axes:
+#   A. CAN THEY GET IT   (senior recruiter view: will they pass the screen?)
+#   B. DO THEY WANT IT   (their own weighted wants from preferences.yaml)
+# Knockouts are checked first. Output goes into jobs/<job_id>.yaml.
+# Personal settings never go in this file; they live in preferences.yaml.
+# =====================================================================
+version: 2
+
+# ---------------------------------------------------------------------
+# STEP 0 — KNOCKOUTS (any "hard" = skip unless the user overrides)
+# ---------------------------------------------------------------------
+knockouts:
+  - id: industry_not_targeted
+    check: Employer's industry is in preferences.targets.industries.not_targeted.
+    severity: hard
+  - id: role_not_targeted
+    check: The role family is in preferences.targets.role_families.not_targeted.
+    severity: hard
+  - id: language_required
+    check: Posting requires a language at a level above profile.basics.languages (see preferences.knockout_settings.language_risk).
+    severity: risk
+    action: Flag. Apply only if the user accepts being tested.
+  - id: restrictive_covenant
+    check: Employer hits any entry in preferences.knockout_settings.restrictive_covenants (non-compete, non-solicit).
+    severity: "as set on each covenant"
+    action: Flag; check timing before applying.
+  - id: experience_gap
+    check: Required years vs the honest count in preferences.knockout_settings.experience_summary.
+    severity: "hard if 5+ years beyond what they have; otherwise risk"
+    action: >
+      Default: a short gap does NOT lower the band or verdict. Flag it as red flag #1 and
+      answer it with depth of work. Never stretch dates. preferences.knockout_settings.experience_gap_rule wins.
+  - id: must_have_tool_gap
+    check: A tool central to the role is listed in profile.skills at level basic, or in profile.do_not_claim.
+    severity: risk
+  - id: credential_required
+    check: Requires a licence or certification not in profile.certifications.
+    severity: "hard if legally required; risk if 'preferred'"
+  - id: location
+    check: Location, work authorization or on-site rule the user can't meet (preferences.knockout_settings.location).
+    severity: risk
+
+# ---------------------------------------------------------------------
+# AXIS A — CAN THEY GET IT (recruiter screen), 0-100
+#   1. Act as a senior recruiter at the hiring company.
+#   2. List the 5-7 things the posting screens for first.
+#   3. Rate each 0-2 against profile.yaml evidence:
+#        2 = direct evidence (a confirmed/on_cv bullet does this)
+#        1 = adjacent or transferable (an honest reframe covers it)
+#        0 = no evidence, or only a basic/do_not_claim skill
+#   4. Weight required x2, preferred x1. Score = points / max points x 100.
+#   5. Top 3 red flags (worst first) and green flags, each red flag with a fix.
+# ---------------------------------------------------------------------
+axis_a:
+  weights: {required: 2, preferred: 1}
+  rating_scale: {2: direct evidence, 1: adjacent / transferable, 0: no evidence}
+  bands:
+    - {min: 75, label: strong,   meaning: "Likely to pass the screen as-is or with light tailoring"}
+    - {min: 55, label: workable, meaning: "Passes with good tailoring; one or two gaps to address in the cover letter"}
+    - {min: 0,  label: weak,     meaning: "Recruiter will probably say no in the 10-second skim"}
+
+# ---------------------------------------------------------------------
+# AXIS B — DO THEY WANT IT, 0-100
+# Factors and weights come from preferences.wants (each rated 0-2 with its own
+# descriptors). If preferences.wants is missing, use default_wants below.
+# Unknown = 1 (neutral) and add it to the interview questions.
+# Score = sum(weight x rating) / sum(weight x 2) x 100.
+# ---------------------------------------------------------------------
+axis_b:
+  default_wants:
+    - {id: growth_path, weight: 3, must_have: true}
+    - {id: defined_responsibilities, weight: 2}
+    - {id: interesting_work, weight: 2}
+    - {id: team_and_people, weight: 1}
+    - {id: mission_fit, weight: 1}
+  bands:
+    - {min: 70, label: wants_it}
+    - {min: 50, label: maybe}
+    - {min: 0,  label: poor_fit}
+  must_have_rule: If ALL factors marked must_have score 0, verdict is skip regardless of the total.
+
+# ---------------------------------------------------------------------
+# VERDICT (defaults; preferences.verdict_overrides may change them)
+# ---------------------------------------------------------------------
+verdict:
+  apply:   "No hard knockout, A >= 55 and B >= 70"
+  stretch: "No hard knockout, and either A 40-54 with B >= 70, or A >= 55 with B 50-69"
+  skip:    "Any hard knockout, or A < 40, or B < 50, or the must_have_rule fails"
+  note: Honesty wins. If only fabrication closes a gap, it's a skip, not a stretch.
+
+# ---------------------------------------------------------------------
+# DIRECTION FINDER — helps the user discover target roles over many postings
+# ---------------------------------------------------------------------
+direction_tracking:
+  record_per_posting: [role_family, industry, gut_reaction, what_drew_them, what_put_them_off]
+  learn: When the user reacts to an industry or role family, add it to preferences.targets with date and source.
+  review_after: 5 postings
+  review_question: Which role families score high on BOTH axes and got an excited reaction? Those become target roles.

@@ -1,0 +1,27 @@
+{
+  "name": "get-hired",
+  "displayName": "Get Hired",
+  "version": "0.1.0",
+  "description": "An honest, repeatable job application process: build your profile, score postings, tailor a one-page resume and cover letter, and track follow-ups.",
+  "author": {
+    "name": "danieljadler17",
+    "url": "https://github.com/danieljadler17"
+  },
+  "homepage": "https://github.com/danieljadler17/get-hired",
+  "repository": "https://github.com/danieljadler17/get-hired",
+  "license": "MIT",
+  "keywords": [
+    "jobs",
+    "resume",
+    "cover-letter",
+    "career",
+    "ats"
+  ],
+  "userConfig": {
+    "data_folder": {
+      "type": "directory",
+      "title": "Your data folder",
+      "description": "Private folder for your profile, preferences, job postings, applications and tracker. Never stored inside the plugin."
+    }
+  }
+}

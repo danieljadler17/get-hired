@@ -1,0 +1,99 @@
+# =====================================================================
+# tailoring.yaml — resume + cover letter rules (generic method)
+# Turns profile.yaml + a scored jobs/<job_id>.yaml into a one-page ATS resume
+# and a one-page cover letter. preferences.yaml (resume:, cover_letter:,
+# template:) overrides the defaults here.
+# =====================================================================
+version: 2
+
+inputs: [profile.yaml, preferences.yaml, "jobs/<job_id>.yaml (verdict apply or stretch)"]
+outputs:
+  - jobs/<job_id>.resume.yaml   # every line lists its profile ids (src)
+  - jobs/<job_id>.cover.yaml
+  - applications/<job_id>/<file_name>.docx and .pdf   (scripts/build_resume.py, scripts/build_cover.py)
+
+# ---------------------------------------------------------------------
+# HARD RULES (checked again in step 8)
+# ---------------------------------------------------------------------
+hard_rules:
+  - Use only profile bullets with status confirmed or on_cv. needs_check = never.
+  - Every resume line traces to profile ids (src). No src, no line.
+  - Dates exactly as in profile.yaml. Never stretch, round up, or count research or courses as work years.
+  - Metrics exactly as in profile.metrics. Never use profile.retired_metrics.
+  - Never claim profile.do_not_claim items, or a posting keyword the profile has no evidence for.
+  - Apply every profile.rules and profile.honesty_notes line.
+  - Course projects go under Education, never under Experience.
+  - Contact block by job location (profile.basics.contact_variants). Unclear -> ask.
+
+# ---------------------------------------------------------------------
+# RESUME STEPS (about 30-40 min per posting)
+# ---------------------------------------------------------------------
+steps:
+  1_keywords: >
+    From the job yaml's screen items and the posting text, list 10-15 keywords the recruiter
+    or ATS will look for. Mark each covered / adjacent (honest reframe) / gap.
+  2_headline: >
+    "<target role noun>, <sector> | <top 2-3 strengths>". Use the posting's role noun only
+    if the user's work honestly fits it; never borrow a title they haven't held.
+    Respect preferences.resume.headline_terms.
+  3_summary: >
+    Default: include 3 sentences (~60 words): who they are in the posting's language, proof
+    with numbers answering the #1 screen item, second strength with one metric.
+    preferences.resume.summary may say skip_when_cover_letter.
+  4_bullet_selection:
+    - Rank profile bullets by how many top screen items they serve (required x2, preferred x1).
+    - Respect preferences.resume.max_bullets (default 5 for the current role, 1-2 for others). Merge two confirmed bullets to fit.
+    - Order by the posting's #1 screen item, not chronology.
+    - Drop roles older than preferences.resume.earliest_year unless they serve a screen item.
+    - Record what was left out and why under left_out.
+  5_rewording:
+    bullet_formula: >
+      Default: [outcome, 2-4 words that show change] [the posting's duty/skill, as close to
+      verbatim as honest] by [how: tools, scale, numbers, names]. Lead with the punch. The
+      outcome must be one the profile supports. preferences.resume.bullet_formula wins.
+    allowed:
+      - Swap in a profile variant.
+      - Merge two confirmed bullets from the same role.
+      - Mirror the posting's word when the meaning is identical.
+      - Cut words; lead with the verb and the outcome.
+    not_allowed:
+      - Upgrading the verb (worked with -> led, contributed -> owned) beyond what the profile says.
+      - Adding tools, numbers, outcomes or scope the profile doesn't hold.
+      - Calling adjacent work by the gap's name.
+  5b_education: "Fields from preferences.resume.education_fields (default degree, school, dates, GPA if strong, honours)."
+  6_skills: "2-3 short lines of hard skills not already obvious from the bullets. Only skills with evidence; basic-level skills only as '(basic)' and only if asked."
+  7_keyword_check: "Fill keyword_coverage in the resume yaml: covered, not_claimed, and where each gap goes (cover letter, work sample, interview prep)."
+  8_integrity_check: "For each line: would the user explain this comfortably in an interview, and would a reference agree? Keep / Soften / Drop."
+  9_recruiter_rescreen: "Re-run the senior recruiter 10-second skim. Loop max 3 times. Stop at 'good fit, likely interview' or when only fabrication would close a gap. Record under recruiter_rescreen."
+  10_render: "python3 <plugin>/scripts/build_resume.py jobs/<job_id>.resume.yaml. Must print 'pages: 1'. If 2 pages cut: education detail, older role bullets, weakest current-role bullet. Never below 10pt."
+
+# ---------------------------------------------------------------------
+# TEMPLATE (ATS-safe; implemented in scripts/build_resume.py, look set in preferences.template)
+# ---------------------------------------------------------------------
+template:
+  layout: one column, one page, Letter size
+  sections_in_order: [header, Summary (optional), Experience, Education, Skills]
+  header: "name / headline / location | phone | email | linkedin"
+  experience_line: "Title ........ Mon YYYY – Mon YYYY (right tab), then Company (descriptor), City in italics"
+  bullets: real Word bullet list; past tense for finished work, present for ongoing
+  never: [tables, text boxes, columns, headers/footers, images, icons, skill bars]
+  file_name_default: "<Last>_<First>_Resume_<Company>_<Role>"
+
+# ---------------------------------------------------------------------
+# COVER LETTER
+# ---------------------------------------------------------------------
+cover_letter:
+  formula:   # default; preferences.cover_letter.formula wins
+    - "intro_statement: one sentence, the role + something specific to the company (its strategy), never a generic 'I am a ... interested in'"
+    - "summary: what they do now and what it taught them, then the pivot ('Three things make me a strong fit:')"
+    - "skill_match_1 (First) and skill_match_2 (Second): Theme -> Context -> What I did -> Why it matters to them"
+    - "why_company (Finally)"
+    - "confident_close: fast learner, would welcome a conversation, attachments mentioned"
+  tone_rules:
+    - Leaving = moving toward the new role, never complaints.
+    - Never disparage clients or projects.
+    - Don't point at short tenure.
+    - No repeated phrases; vary sentence openings.
+    - Same honesty rules as the resume.
+  length: "~300-380 words, one page (preferences.cover_letter.words wins)"
+  render: "python3 <plugin>/scripts/build_cover.py jobs/<job_id>.cover.yaml (prints pages and words)"

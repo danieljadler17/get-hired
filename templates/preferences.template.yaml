@@ -1,0 +1,85 @@
+# preferences.yaml — YOUR settings for the job-application-pipeline skill. Keep it private.
+# Anything left out falls back to the defaults in rubric.yaml / tailoring.yaml / tools.
+version: 1
+owner: First Last
+
+# Desires (setup step 4). Leave target_roles open if undecided: get-hired learns
+# from your reactions to real postings and suggests targets after about 5.
+desires:
+  target_roles: undecided
+  must_haves: []
+  likes_current_role: []
+  dislikes_current_role: []
+  work_mode: []                     # remote / hybrid / on-site
+  locations: []
+  pay_floor: null
+  timing: ""                        # e.g. "open now", "after bonus in March"
+
+working_style:                      # defaults; change any line in the setup recap
+  timezone: null                    # filled from the system clock in setup
+  style: "lead with the next action; short numbered steps; plain professional language, no emojis"
+  questions: one at a time          # or: batch them
+  review_mode: "show the whole draft first; on request, give 3 alternative versions of a line"
+  submits_himself: true             # the assistant never sends or submits for you
+
+targets:
+  industries:
+    not_targeted: []                # {industry, since, source} -> hard knockout
+    drawn_to: []
+  role_families:
+    not_targeted: []
+    drawn_to: []
+
+wants:                              # Axis B factors; rate 0-2 per posting
+  - {id: growth_path, weight: 3, must_have: true, 2: "Stated ladder or development program", 1: "Likely, not stated", 0: "Dead end"}
+  - {id: defined_responsibilities, weight: 2, 2: "Concrete duties", 1: "Vague but reasonable", 0: "Undefined scope"}
+  - {id: interesting_work, weight: 2, 2: "Core work is what you enjoy", 1: "Mixed", 0: "Mostly what you avoid"}
+  - {id: team_and_people, weight: 1, 2: "Strong team / people contact", 1: "Some", 0: "Isolated"}
+  - {id: mission_fit, weight: 1, 2: "Directly your field or cause", 1: "Adjacent", 0: "None"}
+
+knockout_settings:
+  restrictive_covenants: []         # {name, check, window, severity: hard|risk}
+  experience_summary: "e.g. 3 years full-time (2022-2025)"
+  experience_gap_rule: "e.g. a 1-year gap is a red flag to answer, not a score cut"
+  language_risk: ""
+  location: "e.g. authorized to work in X; open to relocation"
+
+verdict_overrides: {}               # e.g. {apply: "A >= 60 and B >= 70"}
+
+resume:
+  max_bullets: {current_role: 5, other_roles: 2}
+  earliest_year: null
+  summary: include                  # or skip_when_cover_letter
+  citizenship_line: false
+  education_fields: [degree, school, dates, gpa, honours]
+  skills_lines: "2-3 lines of hard skills not obvious from the bullets"
+  headline_terms: {prefer: [], avoid: []}
+  bullet_formula: "[outcome] + [the posting's duty wording] + 'by' [how: tools, scale, numbers]"
+  file_name: "Last_First_Resume_{Company}_{Role}"
+  send_format: pdf
+
+cover_letter:
+  formula: [intro_statement, summary, skill_match_1, skill_match_2, why_company, confident_close]
+  words: [300, 380]
+  no_gap_line: true
+  no_gpa: false
+  tone: "formal, specific, no repeated phrases"
+  file_name: "Last_First_CoverLetter_{Company}_{Role}"
+
+template:                           # look of the documents (defaults shown)
+  resume: {font: Calibri, body_pt: 10.5, margin_in: 0.6, name_pt: 16, headline_pt: 11, contact_pt: 9.5,
+           heading_pt: 11, bullet_line_spacing: 1.15, bullet_space_after_pt: 3, role_gap_pt: 8}
+  cover: {font: Calibri, body_pt: 11, margin_in: 0.75, line_spacing: 1.05}
+
+submit:                             # defaults for application forms; leave null to answer yourself each time
+  salary_expectation: null
+  earliest_start: null              # e.g. "2 weeks' notice"
+  work_authorization: ""            # e.g. "Authorized to work in <country>; no sponsorship needed"
+  how_heard_default: ""
+
+email:
+  subject: "Application: {Role} - First Last"
+  draft_in: none                    # or gmail (draft only; you attach and send)
+tracker:
+  follow_up_business_days: 10
+  holidays: []                      # YYYY-MM-DD dates skipped when counting

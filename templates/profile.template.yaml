@@ -1,0 +1,81 @@
+# profile.yaml — YOUR master experience bank (single source of truth).
+# Every resume and cover letter line is pulled ONLY from here. Keep it private.
+# status on every bullet:
+#   confirmed   = you confirmed it in review, or a document proves it. Use freely.
+#   on_cv       = appears on your newest resume, not yet reviewed. Use freely.
+#   needs_check = conflict between resume versions, unsourced number, or unclear. Never used until settled.
+# Dropped items move to `dropped:` with a reason, so nothing is lost.
+version: 1
+last_updated: YYYY-MM-DD
+sources: []                      # resumes this profile was built from: {file, date, newest: true|false}
+setup_status: {folder: false, upload: false, review: false, desires: false, recap: false}
+
+career_direction:
+  target_roles: undecided        # or a list
+  must_haves: []                 # e.g. a mentor, a clear growth path
+  strong_preferences: []
+  nice_to_have: []
+  pain_points_now: ""
+
+rules:                           # personal hard rules, e.g. a title to always use, clients never to name
+  - No fabrication. Rewording and emphasis are fine; adding skills, tools or results is not.
+  - "Integrity test: would I explain this line comfortably in an interview, and would a reference agree?"
+
+honesty_notes: []                # wording you have corrected, e.g. "Never say 'led' for the X project; I co-led it"
+
+basics:
+  name: First Last
+  email: you@example.com
+  linkedin: linkedin.com/in/you
+  citizenship: []
+  relocation: ""
+  contact_variants:              # pick by job location
+    default: {location: "City, Region", phone: "+1 (000) 000-0000"}
+  languages:
+    - {name: English, level: native}
+
+metrics:                         # numbers exactly as you will use them
+  example_metric: {value: "~12 -> ~4 hours per week (~65%)", status: confirmed}
+retired_metrics: []              # wrong old numbers, never used
+
+headlines: {}                    # e.g. data_analyst: "Data Analyst | Python & Automation"
+summaries: {}
+
+experience:                      # newest first
+  - id: job1
+    title: Job Title
+    org: Company (what it does)
+    location: City, Region
+    start: YYYY-MM
+    end: present
+    bullets:
+      - id: job1-example
+        text: What you did, with tools, scale and a number.
+        variants: {}             # optional: short, results, technical...
+        tags: []
+        tools: []
+        status: on_cv
+        source: newest           # which resume it came from, or "review" if added in setup step 3
+        review_note: ""          # what the user said in review
+
+education:
+  - degree: Degree, Field
+    school: School
+    start: YYYY-MM
+    end: YYYY-MM
+    gpa: ""
+    honours: []
+
+certifications: []
+leadership: []
+
+skills:                          # evidence = bullet ids that prove it
+  tools:
+    - {name: "Python (pandas)", evidence: [job1-example]}
+    - {name: "SQL", level: basic, evidence: [], note: "list as 'SQL (basic)' only if asked"}
+
+learning_note: ""                # one honest line on how you pick up new tools
+do_not_claim: []                 # skills/tools you do NOT have
+stories: []                      # {id, story, shows, bullets: [ids]} for letters and interviews
+dropped: []                      # {item, reason}
+conflicts: []                    # {field, versions: {file: value}, resolved: value|null}

@@ -1,0 +1,36 @@
+# jobs/<job_id>.resume.yaml — tailored resume content. Every line names its profile ids (src).
+# Render: python3 <plugin>/scripts/build_resume.py jobs/<job_id>.resume.yaml
+job: jobs/<job_id>.yaml
+output_name: Last_First_Resume_Company_Role
+status: draft
+
+header:
+  name: First Last
+  headline: "Role Noun, Sector | Strength, Strength"
+  contact: "City, Region | phone | email | linkedin"
+
+summary:
+  include: true
+  src: []
+  text: ""
+
+experience:
+  - title: Job Title
+    org: Company (descriptor), City, Region
+    dates: Mon YYYY – Present
+    bullets:
+      - src: [job1-example]
+        text: Outcome + the posting's duty wording + by how.
+
+education:
+  - degree: Degree, Field, School
+    dates: Mon YYYY
+    detail: "GPA x.xx/4.00; Honour"
+
+skills:
+  - {label: Tools, text: ""}
+  - {label: Languages, text: ""}
+
+keyword_coverage: {covered: [], not_claimed: [], where_gaps_go: ""}
+left_out: []               # {id, why}
+recruiter_rescreen: {pass: 0, result: "", remaining_red_flags: []}

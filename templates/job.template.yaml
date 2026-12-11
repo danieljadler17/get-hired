@@ -1,0 +1,43 @@
+# jobs/<job_id>.yaml — working file for one posting (the posting text is jobs/<job_id>.md).
+# job_id = company-role in kebab case. Written by /get-hired:score.
+company: ""
+role: ""
+source: ""                 # URL, LinkedIn, pasted text...
+location: ""
+contact_block: default     # key from profile.basics.contact_variants
+pay: not stated
+apply_via: ""              # email address, form URL...
+status: scored             # scored -> deciding -> tailoring -> ready_to_send -> applied -> interview -> offer / rejected / withdrawn / skipped
+applied_date: null
+follow_up_date: null
+next_action: ""
+
+posting_summary: >
+  3-4 lines in plain words.
+requirements:
+  required: []
+  assets: []
+  eligibility: ""
+
+knockouts: {}              # id: {result: clear|risk|hard, note}
+
+axis_a:
+  screens_for: []          # {item, type: required|preferred, rating: 0-2, evidence: [profile ids]}
+  points: ""
+  score: 0
+  band: ""
+  red_flags: []            # {flag, fix, integrity: Keep|Soften|Drop|Rejected}
+  green_flags: []
+
+axis_b: {}                 # factor_id: {weight, rating, why}
+
+verdict: ""                # apply | stretch | skip
+verdict_reason: ""
+interview_questions: []
+
+direction:
+  role_family: ""
+  industry: ""
+  gut_reaction: ""
+  what_drew_them: ""
+  what_put_them_off: ""
