@@ -1,57 +1,82 @@
 # get-hired
 
-A Claude Code plugin for an honest, repeatable job application process. It builds a private profile from your resume, scores job postings for fit, tailors a one-page ATS resume and cover letter, and tracks follow-ups. Your personal data stays in your own folder, never in the plugin.
+**An honest, repeatable job application process for Claude Code.**
+
+get-hired turns a job posting into a ready-to-send application: it scores the fit, tailors a one-page ATS-friendly resume and cover letter from your own verified experience, prepares the submission, and tracks follow-ups. Every line traces back to facts you have confirmed, so nothing is invented.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/get-hired:setup` | Creates your private data folder, builds your profile from your resume, reviews it with you, records what you want in a role, and recaps |
+| `/get-hired:score` | Summarizes a posting and scores it on two axes, *can you get it* (a senior-recruiter screen) and *do you want it* (your own weighted priorities), with an apply / stretch / skip verdict |
+| `/get-hired:resume` | Tailors a one-page ATS resume (Word and PDF), mirroring the posting's language where your experience honestly supports it |
+| `/get-hired:cover-letter` | Writes a one-page cover letter around a specific company hook and your two strongest matches |
+| `/get-hired:review` | Runs a senior-recruiter read-through and proofread, with up to three fix-and-re-skim rounds |
+| `/get-hired:submit` | Prepares the submission for email, online forms and portals, or referrals; you always press Send |
+| `/get-hired:tracker` | Shows follow-ups due and your pipeline, drafts follow-up notes, and records interviews, rejections and offers |
+| `/get-hired:apply` | Runs the whole process on one posting and resumes where you left off |
 
 ## Install
 
-In Claude Code:
+**Claude Code**
 
 ```
 /plugin marketplace add danieljadler17/get-hired
 /plugin install get-hired@get-hired
 ```
 
-Or from your shell: `claude plugin marketplace add danieljadler17/get-hired` then `claude plugin install get-hired@get-hired`.
+or from your shell:
+
+```
+claude plugin marketplace add danieljadler17/get-hired
+claude plugin install get-hired@get-hired
+```
+
+**Claude desktop app:** add the marketplace `danieljadler17/get-hired` under Customize > Plugins, then install **get-hired**.
 
 Then run `/get-hired:setup`.
 
-Status: v0.1.0. All eight commands work end to end in testing; feedback welcome.
+## Requirements
 
-## Commands
+- Python 3 with `pip install python-docx pyyaml`
+- LibreOffice and poppler, for PDF export and page checks. On macOS: `brew install --cask libreoffice` and `brew install poppler`. LibreOffice does not need to be on your PATH.
 
-| Command | What it does | Status |
-|---|---|---|
-| `/get-hired:setup` | Create your data folder, build your profile from your resume, review it with you, record what you want, recap | ready |
-| `/get-hired:score` | Summarize and score a posting, apply / stretch / skip verdict | ready |
-| `/get-hired:resume` | Tailor a one-page ATS resume (Word + PDF) | ready |
-| `/get-hired:cover-letter` | Write a one-page cover letter (Word + PDF) | ready |
-| `/get-hired:review` | Senior-recruiter read-through and proofread | ready |
-| `/get-hired:submit` | Prepare the submission (email, online form or portal, referral); you send it | ready |
-| `/get-hired:tracker` | Follow-ups due, pipeline by status, follow-up drafts, news updates | ready |
-| `/get-hired:apply` | Run the whole process on one posting, resuming where you left off | ready |
+## Your data stays yours
 
-## Your data folder
-
-When you enable the plugin, it asks for a data folder (for example `~/get-hired-data`). Setup creates:
+When you enable the plugin, it asks for a data folder (for example `~/get-hired-data`). Everything about you lives there, never inside the plugin:
 
 ```
-profile.yaml        your experience bank (every resume line comes from here)
+profile.yaml        your experience bank; every resume line comes from here
 preferences.yaml    what you want, dealbreakers, working style, formatting
 tracker.csv         one row per application
 jobs/               <job>.md posting text, plus working files
 applications/       <job>/ final resume and cover letter to send
-uploads/            resumes you provided
+uploads/            the resumes you provided
 ```
 
-## Requirements
+The plugin sends nothing on its own. It drafts emails and form answers, and you review and submit every application yourself.
 
-Python 3 with `pip install python-docx pyyaml`, plus LibreOffice and poppler (`pdfinfo`, `pdftotext`) for PDF export. On macOS: `brew install --cask libreoffice` and `brew install poppler`. LibreOffice does not need to be on your PATH; the scripts find the app.
+## How it stays honest
 
-## Principles
+- Every resume and cover letter line cites the profile entries it came from.
+- Rewording and emphasis are fine. Inventing skills, tools, numbers, titles or dates is not.
+- Corrections you make are saved, so the same mistake is not repeated.
+- If only fabrication would close a gap, get-hired says so instead of writing it.
 
-- Every resume line traces back to your profile. Rewording is fine; inventing skills, numbers or dates is not.
-- If only fabrication would close a gap, get-hired says so.
-- You review everything and send every application yourself.
+## Repository layout
+
+```
+.claude-plugin/   plugin and marketplace manifests
+skills/           one folder per command
+rules/            fit rubric and tailoring rules
+scripts/          resume and cover letter builders, tracker, data-folder setup
+templates/        blank starter files for a new user
+```
+
+## Status
+
+Version 0.1.0. Feedback and issues are welcome.
 
 ## License
 
