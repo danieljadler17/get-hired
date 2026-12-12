@@ -17,6 +17,7 @@
     "career",
     "ats"
   ],
+  "icon": "./.claude-plugin/icon.png",
   "userConfig": {
     "data_folder": {
       "type": "directory",
