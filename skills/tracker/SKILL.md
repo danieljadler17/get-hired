@@ -10,7 +10,7 @@ Four steps. About 5 minutes.
 
 ## Rules for the whole command
 - Professional tone. **No emojis.** Ask **one question at a time**.
-- Data folder = `${user_config.data_folder}` (ask once if empty). Read and edit `tracker.csv` following `${CLAUDE_PLUGIN_ROOT}/rules/tracker.md` (columns, statuses, operations, business days). "Today" is today in `preferences.working_style.timezone`.
+- Data folder = the data folder the user chose when enabling get-hired (its data folder setting); ask once if it is not set. Plugin files (`rules/`, `templates/`) are in the plugin's own folder, two levels above this skill's folder. Read and edit `tracker.csv` following the plugin's `rules/tracker.md` (columns, statuses, operations, business days). "Today" is today in `preferences.working_style.timezone`.
 - The user sends every follow-up themselves. Draft only.
 - If the user's message is news about an application, go straight to step 4.
 

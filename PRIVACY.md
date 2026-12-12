@@ -12,7 +12,7 @@ get-hired is a Claude plugin made of instructions, rules and templates. It has n
 
 ## Where it is stored
 
-Everything is stored in a local data folder that you choose (for example `~/get-hired-data`). Nothing is stored inside the plugin, and nothing is sent to the publisher.
+Everything is stored in a local data folder that you choose. Nothing is stored inside the plugin, and nothing is sent to the publisher.
 
 ## How it is processed
 
@@ -28,4 +28,4 @@ Delete your data folder to remove everything get-hired stored. Uninstalling the 
 
 ## Contact
 
-Open an issue at https://github.com/danieljadler17/get-hired/issues.
+Open an issue in the get-hired repository on GitHub.

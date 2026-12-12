@@ -23,7 +23,7 @@ In order:
 5. **Experience:** section heading, then for each role:
    - a line with the title in bold on the left and the dates in bold on a right-aligned tab stop at the right margin (8.5 in minus both margins);
    - the org line in italics;
-   - each bullet as a real bulleted list item (a Word list, not a typed character), using the standard bullet character U+2022 in the body font, never a Symbol-font bullet; left indent 0.2 in, hanging indent 0.15 in; line spacing 1.15; 3 pt after;
+   - each bullet as a real bulleted list item (a Word list, not a typed character), using the standard round bullet (•) in the body font, never a Symbol-font bullet; left indent 0.2 in, hanging indent 0.15 in; line spacing 1.15; 3 pt after;
    - 8 pt space before each role after the first.
 6. **Education:** section heading, then each degree as a title-and-dates line like a role (3 pt before entries after the first), followed by its `detail` line if present.
 7. **Skills:** section heading, then one line per entry: the label in bold followed by ": " and the text, 1 pt after.

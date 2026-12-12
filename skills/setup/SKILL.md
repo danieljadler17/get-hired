@@ -12,11 +12,11 @@ Five steps, in order. Each step ends by saving to disk, so setup can stop and re
 - Ask **one question at a time**. Never send a list of questions.
 - At the start of every message, say where we are: "Setup, step N of 5: <name>".
 - Never invent or upgrade a fact. Rewording is fine; adding skills, tools, numbers, titles or dates is not. When unsure, mark the item `needs_check` and ask.
-- The user's files stay in their data folder. Never write personal data inside the plugin folder (`${CLAUDE_PLUGIN_ROOT}`).
+- The user's files stay in their data folder. Never write personal data inside the plugin's own folder.
 
 ## Step 1 of 5: Folder (~2 min)
-1. Data folder = `${user_config.data_folder}` if set. If empty, ask once where to keep their private files and suggest `~/get-hired-data`.
-2. Create the folder structure as `${CLAUDE_PLUGIN_ROOT}/rules/data-folder.md` describes. Never overwrite existing files. It holds:
+1. Data folder = the data folder the user chose when enabling get-hired (its data folder setting), if set. If not, ask once where to keep their private files and suggest a folder named get-hired-data in their home folder. Plugin files (`rules/`, `templates/`) are in the plugin's own folder, two levels above this skill's folder.
+2. Create the folder structure as the plugin's `rules/data-folder.md` describes. Never overwrite existing files. It holds:
    - `profile.yaml`, `preferences.yaml`, `tracker.csv`
    - `jobs/` (each posting saved as `<job_id>.md`, with its working files `<job_id>.yaml`, `.resume.yaml`, `.cover.yaml` beside it)
    - `applications/` (one `<job_id>/` subfolder per job with only the final resume and cover letter to send)
@@ -60,6 +60,6 @@ One summary message in the chat (no document):
 1. **Profile:** for each role, title, org, dates, and counts: N confirmed, N on_cv, N needs_check, N dropped. Then education, top 8 skills, languages.
 2. **Still open:** every `needs_check` item and unresolved conflict, one line each.
 3. **What you want:** target roles (or "undecided, learning from postings"), must-haves, dealbreakers, work mode and locations, restrictions.
-4. **Working style defaults** (from `preferences.yaml`): timezone (take it from the system clock, e.g. `date +%Z`), public holidays for the next 12 months for their country and region (look them up and fill `tracker.holidays`, so follow-ups never land on a holiday), one question at a time, review mode, file names `Last_First_Resume_<Company>_<Role>` and `Last_First_CoverLetter_<Company>_<Role>` (fill in their name), follow-up after 10 business days. Say: "Change any of these in one line."
+4. **Working style defaults** (from `preferences.yaml`): timezone (take it from the system clock), public holidays for the next 12 months for their country and region (look them up and fill `tracker.holidays`, so follow-ups never land on a holiday), one question at a time, review mode, file names `Last_First_Resume_<Company>_<Role>` and `Last_First_CoverLetter_<Company>_<Role>` (fill in their name), follow-up after 10 business days. Say: "Change any of these in one line."
 5. Ask: "Does this match what you sent and what you think? Tell me anything to fix."
 Apply their fixes, set `setup_status.recap: true`, and end with the next step: "Paste a job posting into /get-hired:score."

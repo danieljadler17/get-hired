@@ -10,10 +10,10 @@ Six steps. About 30-40 minutes including the user's review.
 
 ## Rules for the whole command
 - Professional tone. **No emojis.** Ask **one question at a time**. Start each message with "Resume, step N of 6: <name>".
-- Data folder = `${user_config.data_folder}` (ask once if empty). Read `profile.yaml`, `preferences.yaml`, `jobs/<job_id>.md`, `jobs/<job_id>.yaml` and `${CLAUDE_PLUGIN_ROOT}/rules/tailoring.yaml`. `preferences.resume` and `preferences.template` win over tailoring.yaml defaults.
+- Data folder = the data folder the user chose when enabling get-hired (its data folder setting); ask once if it is not set. Plugin files (`rules/`, `templates/`) are in the plugin's own folder, two levels above this skill's folder. Read `profile.yaml`, `preferences.yaml`, `jobs/<job_id>.md`, `jobs/<job_id>.yaml` and the plugin's `rules/tailoring.yaml`. `preferences.resume` and `preferences.template` win over tailoring.yaml defaults.
 - Which job: the argument, else the tracker row with status `tailoring` or `deciding`, else ask. The job yaml must have verdict apply or stretch; if not scored yet, run `/get-hired:score` first.
 - **Honesty (never break):** only profile items with status confirmed or on_cv; every line lists its profile ids under `src`; dates and metrics exactly as in profile.yaml; never claim `do_not_claim` items or a keyword with no evidence; apply every `profile.rules` and `profile.honesty_notes` line; never upgrade a verb beyond what the profile says (contributed -> led); never borrow a title the user hasn't held. If only fabrication would close a gap, say so.
-- Working file: `jobs/<job_id>.resume.yaml`, shaped like `${CLAUDE_PLUGIN_ROOT}/templates/resume.template.yaml`. Save after every step.
+- Working file: `jobs/<job_id>.resume.yaml`, shaped like the plugin's `templates/resume.template.yaml`. Save after every step.
 
 ## Step 1 of 6: Keyword map
 From the posting and `axis_a.screens_for`, list 10-15 keywords a recruiter or ATS will look for (role nouns, tools, sectors, deliverables). Mark each **covered** (profile evidence), **adjacent** (honest reframe, say which profile ids) or **gap** (not claimed). Save under `keyword_coverage`. Show the user the gaps in one line; no question needed unless a gap looks wrong.
@@ -45,6 +45,6 @@ For every line ask: would the user explain it comfortably in an interview, and w
 
 ## Step 6 of 6: Build it
 1. `output_name` = `preferences.resume.file_name` with Company and Role filled in (default `Last_First_Resume_<Company>_<Role>`, no spaces).
-2. Build `applications/<job_id>/<output_name>.docx` and `.pdf` exactly as `${CLAUDE_PLUGIN_ROOT}/rules/documents.md` (Resume) describes, then count the PDF pages.
+2. Build `applications/<job_id>/<output_name>.docx` and `.pdf` exactly as the plugin's `rules/documents.md` (Resume) describes, then count the PDF pages.
 3. It must be 1 page. If 2 pages, cut in this order and rebuild: education detail, older-role bullets, the weakest current-role bullet. Never shrink the font below 10 pt.
 4. Tracker: `status=tailoring`, `application_folder=applications/<job_id>/`. Report: the PDF path, page count, keywords covered vs not claimed, then point to `/get-hired:cover-letter`.

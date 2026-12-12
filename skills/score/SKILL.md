@@ -11,7 +11,7 @@ Six steps. About 15 minutes per posting.
 ## Rules for the whole command
 - Professional tone. **No emojis.** Ask **one question at a time**.
 - Start each message with "Score, step N of 6: <name>" when the step needs the user; otherwise run the steps through and report once at the end.
-- Data folder = `${user_config.data_folder}` (ask once if empty). Read `profile.yaml`, `preferences.yaml`, and `${CLAUDE_PLUGIN_ROOT}/rules/rubric.yaml` before scoring. `preferences.yaml` wins over the rubric defaults.
+- Data folder = the data folder the user chose when enabling get-hired (its data folder setting); ask once if it is not set. Plugin files (`rules/`, `templates/`) are in the plugin's own folder, two levels above this skill's folder. Read `profile.yaml`, `preferences.yaml`, and the plugin's `rules/rubric.yaml` before scoring. `preferences.yaml` wins over the rubric defaults.
 - If `profile.yaml` is missing or has no experience entries, stop and suggest `/get-hired:setup` first.
 - Evidence comes only from profile.yaml items with status confirmed or on_cv. Never count a skill the profile doesn't show, and never stretch experience years.
 - Write in the user's timezone (`preferences.working_style.timezone`).
@@ -22,7 +22,7 @@ Six steps. About 15 minutes per posting.
 3. Save `jobs/<job_id>.md`: a short header (company, role, location, source URL or "pasted", date saved), then the full posting text unchanged.
 
 ## Step 2 of 6: Summary
-Create `jobs/<job_id>.yaml` from `${CLAUDE_PLUGIN_ROOT}/templates/job.template.yaml`. Fill: company, role, source, location, pay (or "not stated"), apply_via, contact_block, `posting_summary` (3-4 plain lines on what the job really is), and `requirements` (required, assets, eligibility).
+Create `jobs/<job_id>.yaml` from the plugin's `templates/job.template.yaml`. Fill: company, role, source, location, pay (or "not stated"), apply_via, contact_block, `posting_summary` (3-4 plain lines on what the job really is), and `requirements` (required, assets, eligibility).
 
 ## Step 3 of 6: Dealbreakers
 Run every knockout in rubric.yaml Step 0 against preferences.yaml:
@@ -45,7 +45,7 @@ Rate each factor in `preferences.wants` 0-2 using its own descriptions and what 
 
 ## Step 6 of 6: Verdict
 1. Verdict per rubric.yaml and `preferences.verdict_overrides`: apply, stretch or skip. If only fabrication would close a gap, it is skip. Save `verdict` and `verdict_reason`.
-2. Log it in `tracker.csv` per `${CLAUDE_PLUGIN_ROOT}/rules/tracker.md` (upsert): company, role, location, source, date_scored = today, fit_can_get = "<A> <band>", fit_wants = "<B> <band>", verdict, status = deciding, job_file = jobs/<job_id>.yaml.
+2. Log it in `tracker.csv` per the plugin's `rules/tracker.md` (upsert): company, role, location, source, date_scored = today, fit_can_get = "<A> <band>", fit_wants = "<B> <band>", verdict, status = deciding, job_file = jobs/<job_id>.yaml.
 3. Report in one short message:
    - the verdict and both scores, in one line;
    - the 3-4 line summary;

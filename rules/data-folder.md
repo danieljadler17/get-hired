@@ -1,6 +1,6 @@
 # Data folder layout
 
-Everything about the user lives in their data folder (`${user_config.data_folder}`), never inside the plugin.
+Everything about the user lives in their data folder (the one they chose when enabling get-hired), never inside the plugin.
 
 ```
 profile.yaml        experience bank; every resume line comes from here
@@ -15,6 +15,6 @@ uploads/            resumes the user provided
 
 Never overwrite an existing file or folder. For each item that is missing:
 - create the folders `jobs/`, `applications/`, `uploads/`;
-- copy `templates/profile.template.yaml` to `profile.yaml` and `templates/preferences.template.yaml` to `preferences.yaml` (from the plugin's own folder, `${CLAUDE_PLUGIN_ROOT}/templates/`);
+- copy `templates/profile.template.yaml` to `profile.yaml` and `templates/preferences.template.yaml` to `preferences.yaml` (from the plugin's own `templates/` folder);
 - create `tracker.csv` with only the header row from `rules/tracker.md`.
 Report what was created and what already existed.

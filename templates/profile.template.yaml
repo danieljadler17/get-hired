@@ -25,8 +25,8 @@ honesty_notes: []                # wording you have corrected, e.g. "Never say '
 
 basics:
   name: First Last
-  email: you@example.com
-  linkedin: linkedin.com/in/you
+  email: ""                      # your email address
+  linkedin: ""                   # your LinkedIn profile link
   citizenship: []
   relocation: ""
   contact_variants:              # pick by job location

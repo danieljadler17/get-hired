@@ -11,7 +11,7 @@ Four steps. About 5-15 minutes.
 ## Rules for the whole command
 - Professional tone. **No emojis.** Ask **one question at a time**. Start each message with "Submit, step N of 4: <name>".
 - **The user submits every application themselves.** Never press Send or Submit, never fill in or submit a form on their behalf, never tick bot checks, never type passwords. Drafting is the limit.
-- Data folder = `${user_config.data_folder}` (ask once if empty). Read `preferences.yaml`, `jobs/<job_id>.md`, `jobs/<job_id>.yaml`, and the files in `applications/<job_id>/`.
+- Data folder = the data folder the user chose when enabling get-hired (its data folder setting); ask once if it is not set. Plugin files (`rules/`, `templates/`) are in the plugin's own folder, two levels above this skill's folder. Read `preferences.yaml`, `jobs/<job_id>.md`, `jobs/<job_id>.yaml`, and the files in `applications/<job_id>/`.
 - Which job: the argument, else the tracker row with status `ready_to_send`, else ask. If the status is still `tailoring`, suggest `/get-hired:review` first (the user may skip it).
 - Only use an email address the posting or the user gives. Never guess one.
 
@@ -38,6 +38,6 @@ A short checklist: which file goes where (default: the PDFs; Word only if the po
 
 ## Step 4 of 4: Confirm sent
 Ask: "Did you submit it?" Only on a yes:
-update `tracker.csv` per `${CLAUDE_PLUGIN_ROOT}/rules/tracker.md` (**Upsert**, then the **Applied** rule): status = applied, date_applied = today, applied_via = the route, materials_sent = the files, contact = the address or contact.
+update `tracker.csv` per the plugin's `rules/tracker.md` (**Upsert**, then the **Applied** rule): status = applied, date_applied = today, applied_via = the route, materials_sent = the files, contact = the address or contact.
 The follow-up date is set automatically (`preferences.tracker.follow_up_business_days`, default 10, skipping weekends and listed holidays). Mirror status, applied_date, follow_up_date and next_action in the job yaml. Report the follow-up date and point to `/get-hired:tracker`.
 If not yet: leave status `ready_to_send` and say they can run `/get-hired:submit` again once it's sent.

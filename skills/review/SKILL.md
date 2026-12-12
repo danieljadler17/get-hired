@@ -10,7 +10,7 @@ Five steps. About 10-15 minutes.
 
 ## Rules for the whole command
 - Professional tone. **No emojis.** Ask **one question at a time**. Start each message with "Review, step N of 5: <name>".
-- Data folder = `${user_config.data_folder}` (ask once if empty). Read `profile.yaml`, `preferences.yaml`, `jobs/<job_id>.md`, `jobs/<job_id>.yaml`, `.resume.yaml`, `.cover.yaml`, and the built PDFs in `applications/<job_id>/` (extract their text, e.g. `pdftotext -layout`).
+- Data folder = the data folder the user chose when enabling get-hired (its data folder setting); ask once if it is not set. Plugin files (`rules/`, `templates/`) are in the plugin's own folder, two levels above this skill's folder. Read `profile.yaml`, `preferences.yaml`, `jobs/<job_id>.md`, `jobs/<job_id>.yaml`, `.resume.yaml`, `.cover.yaml`, and the built PDFs in `applications/<job_id>/` (extract their text).
 - Which job: the argument, else the tracker row with status `tailoring`, else ask. If the resume or letter isn't built yet, point to `/get-hired:resume` or `/get-hired:cover-letter`.
 - Honesty wins: a fix that needs a skill, number, title or date the profile doesn't hold is **Rejected**, never applied.
 
@@ -21,7 +21,7 @@ Act as a senior recruiter at the hiring company who has 10 seconds per resume. S
 List the top 3 red flags, worst first. For each: the flag, a proposed fix, and an integrity tag: **Keep** (honest as is), **Soften** (honest with weaker wording), **Drop** (remove the line), or **Rejected** (would need fabrication). Then the green flags in one or two lines. Ask the user which fixes to apply, one question.
 
 ## Step 3 of 5: Fix and re-skim
-Apply the approved fixes to the `.resume.yaml` / `.cover.yaml`, rebuild both files per `${CLAUDE_PLUGIN_ROOT}/rules/documents.md`, and skim again. Up to 3 rounds. Stop at "good fit, likely interview", or when only fabrication would close the remaining gap, and say which. Record each round under `recruiter_rescreen` in the resume yaml (pass number, result, remaining red flags).
+Apply the approved fixes to the `.resume.yaml` / `.cover.yaml`, rebuild both files per the plugin's `rules/documents.md`, and skim again. Up to 3 rounds. Stop at "good fit, likely interview", or when only fabrication would close the remaining gap, and say which. Record each round under `recruiter_rescreen` in the resume yaml (pass number, result, remaining red flags).
 
 ## Step 4 of 5: Proofread
 Check, and fix anything that fails:

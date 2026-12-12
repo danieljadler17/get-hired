@@ -10,10 +10,10 @@ Six steps. About 20-30 minutes including the user's review.
 
 ## Rules for the whole command
 - Professional tone. **No emojis.** Ask **one question at a time**. Start each message with "Cover letter, step N of 6: <name>".
-- Data folder = `${user_config.data_folder}` (ask once if empty). Read `profile.yaml`, `preferences.yaml`, `jobs/<job_id>.md`, `jobs/<job_id>.yaml`, `jobs/<job_id>.resume.yaml` (if it exists) and the `cover_letter` section of `${CLAUDE_PLUGIN_ROOT}/rules/tailoring.yaml`. `preferences.cover_letter` wins.
+- Data folder = the data folder the user chose when enabling get-hired (its data folder setting); ask once if it is not set. Plugin files (`rules/`, `templates/`) are in the plugin's own folder, two levels above this skill's folder. Read `profile.yaml`, `preferences.yaml`, `jobs/<job_id>.md`, `jobs/<job_id>.yaml`, `jobs/<job_id>.resume.yaml` (if it exists) and the `cover_letter` section of the plugin's `rules/tailoring.yaml`. `preferences.cover_letter` wins.
 - Which job: the argument, else the tracker row with status `tailoring`, else ask.
 - **Honesty:** facts only from profile.yaml items with status confirmed or on_cv; numbers exactly as written; apply `profile.rules` and `profile.honesty_notes`; say "partnered" or "contributed" where the work was shared. Every paragraph lists its profile ids under `src`.
-- Working file: `jobs/<job_id>.cover.yaml`, shaped like `${CLAUDE_PLUGIN_ROOT}/templates/cover.template.yaml`. Save after every step.
+- Working file: `jobs/<job_id>.cover.yaml`, shaped like the plugin's `templates/cover.template.yaml`. Save after every step.
 
 ## Step 1 of 6: Company research
 1. From the posting and the company's own website (fetch it), find one specific hook: their strategy, mandate, portfolio, a product, or recent news that connects to the user's work. Note the source.
@@ -45,6 +45,6 @@ Show the whole letter with numbered paragraphs. Ask: "Which paragraphs would you
 
 ## Step 6 of 6: Build it
 1. `output_name` = `preferences.cover_letter.file_name` with Company and Role filled in (default `Last_First_CoverLetter_<Company>_<Role>`).
-2. Build `applications/<job_id>/<output_name>.docx` and `.pdf` exactly as `${CLAUDE_PLUGIN_ROOT}/rules/documents.md` (Cover letter) describes, then count the PDF pages and the body words.
+2. Build `applications/<job_id>/<output_name>.docx` and `.pdf` exactly as the plugin's `rules/documents.md` (Cover letter) describes, then count the PDF pages and the body words.
 3. Must be 1 page. If not, tighten the longest paragraph and rebuild; never shrink the font.
 4. Report the PDF path, page count and word count, then point to `/get-hired:review`.
