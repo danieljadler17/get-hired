@@ -63,6 +63,8 @@ The plugin sends nothing on its own. It drafts emails and form answers, and you 
 - **Email, only if you ask.** If you connect Gmail and choose `draft_in: gmail`, Claude can save an application or follow-up email as a draft after you approve it. It never sends email or submits forms.
 - **No other services.** The plugin has no MCP servers, no hooks and no background processes, and it never sends your profile anywhere.
 
+See the full [Privacy policy](PRIVACY.md).
+
 ## How it stays honest
 
 - Every resume and cover letter line cites the profile entries it came from.
