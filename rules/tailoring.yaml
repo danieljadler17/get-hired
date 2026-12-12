@@ -10,7 +10,7 @@ inputs: [profile.yaml, preferences.yaml, "jobs/<job_id>.yaml (verdict apply or s
 outputs:
   - jobs/<job_id>.resume.yaml   # every line lists its profile ids (src)
   - jobs/<job_id>.cover.yaml
-  - applications/<job_id>/<file_name>.docx and .pdf   (scripts/build_resume.py, scripts/build_cover.py)
+  - applications/<job_id>/<file_name>.docx and .pdf   (built per rules/documents.md)
 
 # ---------------------------------------------------------------------
 # HARD RULES (checked again in step 8)
@@ -65,10 +65,10 @@ steps:
   7_keyword_check: "Fill keyword_coverage in the resume yaml: covered, not_claimed, and where each gap goes (cover letter, work sample, interview prep)."
   8_integrity_check: "For each line: would the user explain this comfortably in an interview, and would a reference agree? Keep / Soften / Drop."
   9_recruiter_rescreen: "Re-run the senior recruiter 10-second skim. Loop max 3 times. Stop at 'good fit, likely interview' or when only fabrication would close a gap. Record under recruiter_rescreen."
-  10_render: "python3 <plugin>/scripts/build_resume.py jobs/<job_id>.resume.yaml. Must print 'pages: 1'. If 2 pages cut: education detail, older role bullets, weakest current-role bullet. Never below 10pt."
+  10_render: "Build per rules/documents.md. Must be 1 page. If 2 pages cut: education detail, older role bullets, weakest current-role bullet. Never below 10pt."
 
 # ---------------------------------------------------------------------
-# TEMPLATE (ATS-safe; implemented in scripts/build_resume.py, look set in preferences.template)
+# TEMPLATE (ATS-safe; full spec in rules/documents.md, look set in preferences.template)
 # ---------------------------------------------------------------------
 template:
   layout: one column, one page, Letter size
@@ -96,4 +96,4 @@ cover_letter:
     - No repeated phrases; vary sentence openings.
     - Same honesty rules as the resume.
   length: "~300-380 words, one page (preferences.cover_letter.words wins)"
-  render: "python3 <plugin>/scripts/build_cover.py jobs/<job_id>.cover.yaml (prints pages and words)"
+  render: "Build per rules/documents.md; report pages and words"

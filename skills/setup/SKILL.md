@@ -16,7 +16,7 @@ Five steps, in order. Each step ends by saving to disk, so setup can stop and re
 
 ## Step 1 of 5: Folder (~2 min)
 1. Data folder = `${user_config.data_folder}` if set. If empty, ask once where to keep their private files and suggest `~/get-hired-data`.
-2. Run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/init_data.py" <data_folder>`. It never overwrites existing files. It creates:
+2. Create the folder structure as `${CLAUDE_PLUGIN_ROOT}/rules/data-folder.md` describes. Never overwrite existing files. It holds:
    - `profile.yaml`, `preferences.yaml`, `tracker.csv`
    - `jobs/` (each posting saved as `<job_id>.md`, with its working files `<job_id>.yaml`, `.resume.yaml`, `.cover.yaml` beside it)
    - `applications/` (one `<job_id>/` subfolder per job with only the final resume and cover letter to send)

@@ -45,6 +45,6 @@ Show the whole letter with numbered paragraphs. Ask: "Which paragraphs would you
 
 ## Step 6 of 6: Build it
 1. `output_name` = `preferences.cover_letter.file_name` with Company and Role filled in (default `Last_First_CoverLetter_<Company>_<Role>`).
-2. Run `JOB_PIPELINE_HOME=<data folder> python3 "${CLAUDE_PLUGIN_ROOT}/scripts/build_cover.py" jobs/<job_id>.cover.yaml`. It writes `applications/<job_id>/<output_name>.docx` and `.pdf` and prints pages and words.
+2. Build `applications/<job_id>/<output_name>.docx` and `.pdf` exactly as `${CLAUDE_PLUGIN_ROOT}/rules/documents.md` (Cover letter) describes, then count the PDF pages and the body words.
 3. Must be 1 page. If not, tighten the longest paragraph and rebuild; never shrink the font.
 4. Report the PDF path, page count and word count, then point to `/get-hired:review`.

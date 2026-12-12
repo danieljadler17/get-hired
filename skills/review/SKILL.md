@@ -21,7 +21,7 @@ Act as a senior recruiter at the hiring company who has 10 seconds per resume. S
 List the top 3 red flags, worst first. For each: the flag, a proposed fix, and an integrity tag: **Keep** (honest as is), **Soften** (honest with weaker wording), **Drop** (remove the line), or **Rejected** (would need fabrication). Then the green flags in one or two lines. Ask the user which fixes to apply, one question.
 
 ## Step 3 of 5: Fix and re-skim
-Apply the approved fixes to the `.resume.yaml` / `.cover.yaml`, rebuild with `${CLAUDE_PLUGIN_ROOT}/scripts/build_resume.py` and `build_cover.py` (with `JOB_PIPELINE_HOME=<data folder>`), and skim again. Up to 3 rounds. Stop at "good fit, likely interview", or when only fabrication would close the remaining gap, and say which. Record each round under `recruiter_rescreen` in the resume yaml (pass number, result, remaining red flags).
+Apply the approved fixes to the `.resume.yaml` / `.cover.yaml`, rebuild both files per `${CLAUDE_PLUGIN_ROOT}/rules/documents.md`, and skim again. Up to 3 rounds. Stop at "good fit, likely interview", or when only fabrication would close the remaining gap, and say which. Record each round under `recruiter_rescreen` in the resume yaml (pass number, result, remaining red flags).
 
 ## Step 4 of 5: Proofread
 Check, and fix anything that fails:

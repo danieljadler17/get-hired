@@ -38,6 +38,6 @@ A short checklist: which file goes where (default: the PDFs; Word only if the po
 
 ## Step 4 of 4: Confirm sent
 Ask: "Did you submit it?" Only on a yes:
-`JOB_PIPELINE_HOME=<data folder> python3 "${CLAUDE_PLUGIN_ROOT}/scripts/tracker.py" upsert <job_id> status=applied date_applied=<today> applied_via="<route>" materials_sent="<files>" contact="<address or contact>"`
+update `tracker.csv` per `${CLAUDE_PLUGIN_ROOT}/rules/tracker.md` (**Upsert**, then the **Applied** rule): status = applied, date_applied = today, applied_via = the route, materials_sent = the files, contact = the address or contact.
 The follow-up date is set automatically (`preferences.tracker.follow_up_business_days`, default 10, skipping weekends and listed holidays). Mirror status, applied_date, follow_up_date and next_action in the job yaml. Report the follow-up date and point to `/get-hired:tracker`.
 If not yet: leave status `ready_to_send` and say they can run `/get-hired:submit` again once it's sent.

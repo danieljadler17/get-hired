@@ -39,8 +39,7 @@ Then run `/get-hired:setup`.
 
 ## Requirements
 
-- Python 3 with `pip install python-docx pyyaml`
-- LibreOffice and poppler, for PDF export and page checks. On macOS: `brew install --cask libreoffice` and `brew install poppler`. LibreOffice does not need to be on your PATH.
+- Claude Code or the Claude desktop app, with the ability to create Word and PDF files (built in to Claude's file tools). get-hired ships no code of its own; Claude builds the documents from the format spec in `rules/documents.md`.
 
 ## Your data stays yours
 
@@ -59,7 +58,7 @@ The plugin sends nothing on its own. It drafts emails and form answers, and you 
 
 ## What it runs and connects to
 
-- **Local scripts only.** The bundled Python scripts in `scripts/` create your data folder, build Word and PDF files with python-docx and LibreOffice, read page counts with poppler, and update `tracker.csv`. They make no network requests and collect no telemetry.
+- **No bundled code.** The plugin is instructions, rules and templates only (Markdown, YAML, JSON and one icon). Claude creates your data folder, builds the Word and PDF files and updates `tracker.csv` with its own file tools. Nothing collects telemetry.
 - **Web pages you point it to.** To score a posting or research a company, Claude reads the posting link you give it and the company's public website.
 - **Email, only if you ask.** If you connect Gmail and choose `draft_in: gmail`, Claude can save an application or follow-up email as a draft after you approve it. It never sends email or submits forms.
 - **No other services.** The plugin has no MCP servers, no hooks and no background processes, and it never sends your profile anywhere.
@@ -76,8 +75,7 @@ The plugin sends nothing on its own. It drafts emails and form answers, and you 
 ```
 .claude-plugin/   plugin and marketplace manifests
 skills/           one folder per command
-rules/            fit rubric and tailoring rules
-scripts/          resume and cover letter builders, tracker, data-folder setup
+rules/            fit rubric, tailoring rules, document format, tracker rules, data-folder layout
 templates/        blank starter files for a new user
 ```
 

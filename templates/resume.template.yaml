@@ -1,5 +1,5 @@
 # jobs/<job_id>.resume.yaml — tailored resume content. Every line names its profile ids (src).
-# Render: python3 <plugin>/scripts/build_resume.py jobs/<job_id>.resume.yaml
+# Built into Word and PDF per rules/documents.md (Resume).
 job: jobs/<job_id>.yaml
 output_name: Last_First_Resume_Company_Role
 status: draft

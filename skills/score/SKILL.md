@@ -45,7 +45,7 @@ Rate each factor in `preferences.wants` 0-2 using its own descriptions and what 
 
 ## Step 6 of 6: Verdict
 1. Verdict per rubric.yaml and `preferences.verdict_overrides`: apply, stretch or skip. If only fabrication would close a gap, it is skip. Save `verdict` and `verdict_reason`.
-2. Log it: `JOB_PIPELINE_HOME=<data folder> python3 "${CLAUDE_PLUGIN_ROOT}/scripts/tracker.py" upsert <job_id> company=... role=... location=... source=... date_scored=<today> fit_can_get="<A> <band>" fit_wants="<B> <band>" verdict=... status=deciding job_file=jobs/<job_id>.yaml`
+2. Log it in `tracker.csv` per `${CLAUDE_PLUGIN_ROOT}/rules/tracker.md` (upsert): company, role, location, source, date_scored = today, fit_can_get = "<A> <band>", fit_wants = "<B> <band>", verdict, status = deciding, job_file = jobs/<job_id>.yaml.
 3. Report in one short message:
    - the verdict and both scores, in one line;
    - the 3-4 line summary;

@@ -1,5 +1,5 @@
 # jobs/<job_id>.cover.yaml — cover letter content.
-# Render: python3 <plugin>/scripts/build_cover.py jobs/<job_id>.cover.yaml
+# Built into Word and PDF per rules/documents.md (Cover letter).
 job: jobs/<job_id>.yaml
 output_name: Last_First_CoverLetter_Company_Role
 status: draft

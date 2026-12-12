@@ -45,6 +45,6 @@ For every line ask: would the user explain it comfortably in an interview, and w
 
 ## Step 6 of 6: Build it
 1. `output_name` = `preferences.resume.file_name` with Company and Role filled in (default `Last_First_Resume_<Company>_<Role>`, no spaces).
-2. Run `JOB_PIPELINE_HOME=<data folder> python3 "${CLAUDE_PLUGIN_ROOT}/scripts/build_resume.py" jobs/<job_id>.resume.yaml`. It writes `applications/<job_id>/<output_name>.docx` and `.pdf` and prints the page count.
-3. It must print `pages: 1`. If 2 pages, cut in this order and rebuild: education detail, older-role bullets, the weakest current-role bullet. Never shrink the font below 10 pt.
+2. Build `applications/<job_id>/<output_name>.docx` and `.pdf` exactly as `${CLAUDE_PLUGIN_ROOT}/rules/documents.md` (Resume) describes, then count the PDF pages.
+3. It must be 1 page. If 2 pages, cut in this order and rebuild: education detail, older-role bullets, the weakest current-role bullet. Never shrink the font below 10 pt.
 4. Tracker: `status=tailoring`, `application_folder=applications/<job_id>/`. Report: the PDF path, page count, keywords covered vs not claimed, then point to `/get-hired:cover-letter`.
